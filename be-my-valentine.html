@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine?</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom, #ffe6f0, #ffccd5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    text-align: center;
+    position: relative;
+  }
+
+  .container {
+    background: #fff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 10;
+    width: 90%;
+    max-width: 500px;
+  }
+
+  h1 {
+    color: #ff3366;
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 1.1rem;
+    color: #333;
+    margin-bottom: 20px;
+  }
+
+  #heart {
+    font-size: 3rem;
+    cursor: grab;
+    user-select: none;
+    position: absolute;
+  }
+
+  #box {
+    width: 120px;
+    height: 120px;
+    border: 3px dashed #ff3366;
+    border-radius: 15px;
+    margin: 20px auto 0;
+    position: relative;
+    z-index: 10;
+  }
+
+  #message {
+    font-size: 1.2rem;
+    color: #ff3366;
+    margin-top: 20px;
+    display: none;
+  }
+
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #ff6699;
+    top: -10px;
+    opacity: 0.8;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 5;
+    animation: fall 3s linear forwards;
+  }
+
+  @keyframes fall {
+    to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+  }
+
+  .floating-heart {
+    position: absolute;
+    font-size: 1.5rem;
+    color: #ff3366;
+    animation: float 6s linear infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-100vh) rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Hey Mohamed Naqi Cassim 💖</h1>
+  <p>Drag the heart into the Valentine box to be my Valentine!</p>
+  <div id="box">💌</div>
+  <p id="message">Yay! I’m so happy 😍 Can’t wait to spend Valentine’s Day with you! — Love, Mumtaaz Hassim 💕</p>
+</div>
+
+<div id="heart">❤️</div>
+
+<script>
+const heart = document.getElementById('heart');
+const box = document.getElementById('box');
+const message = document.getElementById('message');
+
+// Place heart at random position
+heart.style.top = Math.random() * 300 + 'px';
+heart.style.left = Math.random() * 300 + 'px';
+
+// Drag functionality
+let offsetX, offsetY, isDragging = false;
+
+heart.addEventListener('mousedown', e => {
+  isDragging = true;
+  offsetX = e.clientX - heart.offsetLeft;
+  offsetY = e.clientY - heart.offsetTop;
+  heart.style.cursor = 'grabbing';
+});
+
+document.addEventListener('mousemove', e => {
+  if (isDragging) {
+    heart.style.left = (e.clientX - offsetX) + 'px';
+    heart.style.top = (e.clientY - offsetY) + 'px';
+  }
+});
+
+document.addEventListener('mouseup', e => {
+  if (isDragging) {
+    isDragging = false;
+    heart.style.cursor = 'grab';
+    checkWin();
+  }
+});
+
+function checkWin() {
+  const heartRect = heart.getBoundingClientRect();
+  const boxRect = box.getBoundingClientRect();
+
+  if (
+    heartRect.left < boxRect.right &&
+    heartRect.right > boxRect.left &&
+    heartRect.top < boxRect.bottom &&
+    heartRect.bottom > boxRect.top
+  ) {
+    heart.style.display = 'none';
+    message.style.display = 'block';
+    createConfetti();
+  }
+}
+
+// Confetti function
+function createConfetti() {
+  for (let i = 0; i < 50; i++) {
+    const confetti = document.createElement('div');
+    confetti.classList.add('confetti');
+    confetti.style.left = Math.random() * window.innerWidth + 'px';
+    confetti.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 70%)`;
+    document.body.appendChild(confetti);
+    setTimeout(() => confetti.remove(), 3000);
+  }
+}
+
+// Floating hearts background with Mumtaaz's name occasionally
+function createFloatingHeart() {
+  const heart = document.createElement('div');
+  heart.classList.add('floating-heart');
+  heart.style.left = Math.random() * window.innerWidth + 'px';
+  heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+  heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+  
+  // Randomly display name with heart
+  heart.innerText = Math.random() > 0.8 ? '💖 Mumtaaz Hassim 💖' : '❤️';
+  
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createFloatingHeart, 300);
+</script>
+
+</body>
+</html>
